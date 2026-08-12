@@ -1,0 +1,149 @@
+/* ============================================================
+   NAV.CSS
+   Fixed navbar — pill links, hamburger, mobile full-screen menu.
+   ============================================================ */
+
+/* ── Page wipe overlay (used by nav anchor clicks) ── */
+#wipe {
+  position: fixed; inset: 0; z-index: 9000;
+  background: var(--accent);
+  transform: scaleY(0); transform-origin: bottom;
+  will-change: transform; pointer-events: none;
+}
+
+/* ── Scroll progress bar ── */
+#scroll-prog {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 2px; z-index: 8999;
+  background: rgba(255,255,255,.04);
+}
+#scroll-prog-fill { height: 100%; width: 0; background: var(--accent); transform-origin: left; }
+
+/* ── Main navbar ── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 600;
+  padding: 1.8rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: padding .5s var(--ease), background .5s;
+}
+#nav.scrolled {
+  padding: 1rem 3rem;
+  background: rgba(6,6,10,.88);
+  backdrop-filter: blur(28px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Logo */
+.n-logo {
+  font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800;
+  letter-spacing: -0.04em; color: var(--white); text-decoration: none;
+  display: flex; align-items: center; gap: 2px;
+}
+.n-logo-dot {
+  color: var(--accent); display: inline-block;
+  transition: transform .4s var(--ease);
+}
+.n-logo:hover .n-logo-dot { transform: rotate(180deg); }
+
+/* Pill nav links */
+.n-pills {
+  display: flex; list-style: none; gap: 2px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-radius: 100px; padding: .3rem;
+}
+.n-pills li a {
+  font-family: 'Space Mono', monospace; font-size: .65rem;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  padding: .42rem 1rem; border-radius: 100px;
+  display: block; transition: color .25s, background .25s;
+  position: relative;
+}
+.n-pills li a::before {
+  content: ''; position: absolute; inset: 0; border-radius: 100px;
+  background: var(--accent); z-index: -1;
+  transform: scale(.5); opacity: 0;
+  transition: transform .35s var(--ease), opacity .25s;
+}
+.n-pills li a.active,
+.n-pills li a:hover { color: var(--bg); }
+.n-pills li a.active::before,
+.n-pills li a:hover::before { transform: scale(1); opacity: 1; }
+
+/* Hire CTA */
+.n-right { display: flex; align-items: center; gap: 1rem; }
+.n-hire {
+  font-family: 'Space Mono', monospace; font-size: .65rem;
+  letter-spacing: .08em; color: var(--accent);
+  border: 1px solid rgba(212,255,30,.3);
+  padding: .5rem 1.2rem; border-radius: 2px;
+  text-decoration: none; position: relative; overflow: hidden;
+  transition: color .3s;
+}
+.n-hire::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .4s var(--ease); z-index: -1;
+}
+.n-hire:hover { color: var(--bg); }
+.n-hire:hover::before { transform: scaleX(1); }
+
+/* Hamburger button */
+.n-burger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: none; padding: .4rem;
+}
+.n-burger i {
+  display: block; height: 1.5px; background: var(--white);
+  transform-origin: left center;
+  transition: transform .5s var(--ease), opacity .3s, width .5s var(--ease);
+}
+.n-burger i:nth-child(1) { width: 22px; }
+.n-burger i:nth-child(2) { width: 15px; }
+.n-burger i:nth-child(3) { width: 18px; }
+.n-burger.open i:nth-child(1) { transform: rotate(45deg) scaleX(1.1); width: 22px; }
+.n-burger.open i:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.n-burger.open i:nth-child(3) { transform: rotate(-45deg) scaleX(1.1); width: 22px; }
+
+/* Mobile full-screen menu */
+#mmenu {
+  position: fixed; inset: 0; z-index: 550;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1rem;
+  clip-path: circle(0% at calc(100% - 2.8rem) 2.2rem);
+  transition: clip-path .75s var(--ease);
+  pointer-events: none;
+}
+#mmenu.open {
+  clip-path: circle(150% at calc(100% - 2.8rem) 2.2rem);
+  pointer-events: all;
+}
+.mm-link {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.2rem, 8vw, 4.5rem); font-weight: 800;
+  letter-spacing: -0.04em; color: var(--white);
+  text-decoration: none; display: block;
+  overflow: hidden; line-height: 1.1; transition: color .3s;
+}
+.mm-link:hover { color: var(--accent); }
+.mm-link span {
+  display: block; transform: translateY(110%); opacity: 0;
+  transition: transform .65s var(--ease), opacity .4s;
+}
+#mmenu.open .mm-link:nth-child(1) span { transform: translateY(0); opacity: 1; transition-delay: .08s; }
+#mmenu.open .mm-link:nth-child(2) span { transform: translateY(0); opacity: 1; transition-delay: .16s; }
+#mmenu.open .mm-link:nth-child(3) span { transform: translateY(0); opacity: 1; transition-delay: .24s; }
+#mmenu.open .mm-link:nth-child(4) span { transform: translateY(0); opacity: 1; transition-delay: .32s; }
+#mmenu.open .mm-link:nth-child(5) span { transform: translateY(0); opacity: 1; transition-delay: .40s; }
+#mmenu.open .mm-link:nth-child(6) span { transform: translateY(0); opacity: 1; transition-delay: .48s; }
+.mm-accent { color: var(--accent); }
+
+@media (max-width: 900px) {
+  #nav { padding: 1rem 1.5rem; }
+  #nav.scrolled { padding: .7rem 1.5rem; }
+  .n-pills, .n-hire { display: none; }
+  .n-burger { display: flex; }
+}

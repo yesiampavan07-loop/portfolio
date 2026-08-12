@@ -1,0 +1,43 @@
+/* ============================================================
+   ANIMATIONS.CSS
+   Keyframes, reveal classes, physical tilt, section titles.
+   ============================================================ */
+
+/* ── Keyframes ── */
+@keyframes fadeUp   { from { opacity:0; transform:translateY(32px) } to { opacity:1; transform:none } }
+@keyframes fadeIn   { from { opacity:0 } to { opacity:1 } }
+@keyframes statusPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(212,255,30,.6) }
+  70%     { box-shadow: 0 0 0 9px rgba(212,255,30,0) }
+}
+@keyframes scrollDrop {
+  0%   { top: -100% }
+  100% { top: 150%  }
+}
+@keyframes mql { from { transform: translateX(0) }    to { transform: translateX(-50%) } }
+@keyframes mqr { from { transform: translateX(-50%) } to { transform: translateX(0) }   }
+
+/* ── Scroll reveal base classes ──
+   Add .rv / .rv-x / .rv-s to any element.
+   JS IntersectionObserver adds .in when element enters viewport. */
+.rv   { opacity:0; transform:translateY(32px);  transition: opacity .85s var(--ease), transform .85s var(--ease); }
+.rv-x { opacity:0; transform:translateX(-28px); transition: opacity .85s var(--ease), transform .85s var(--ease); }
+.rv-s { opacity:0; transform:scale(.95);         transition: opacity .85s var(--ease), transform .85s var(--ease); }
+.rv.in, .rv-x.in, .rv-s.in { opacity:1; transform:none; }
+
+/* ── Section title word-reveal ── */
+.stitle .sw      { display:inline-block; overflow:hidden; vertical-align:top; margin-right:.2em; }
+.stitle .sw .si  { display:inline-block; transform:translateY(110%); transition:transform .8s var(--ease); }
+.stitle.in .sw .si          { transform:translateY(0); }
+.stitle.in .sw:nth-child(2) .si { transition-delay:.1s; }
+.stitle.in .sw:nth-child(3) .si { transition-delay:.2s; }
+.stitle.in .sw:nth-child(4) .si { transition-delay:.3s; }
+
+/* ── Physical 3D tilt card ── */
+.tcard { transform-style: preserve-3d; transition: transform .12s ease, box-shadow .4s; }
+.tcard .tshine {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(212,255,30,.07), transparent 60%);
+  opacity: 0; transition: opacity .3s; border-radius: inherit;
+}
+.tcard:hover .tshine { opacity: 1; }

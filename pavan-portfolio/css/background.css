@@ -1,0 +1,22 @@
+/* ============================================================
+   BACKGROUND.CSS
+   Star-field canvas + grid overlay.
+   The aurora blobs are drawn on the canvas in js/background.js
+   ============================================================ */
+
+#bg-canvas {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 1;
+}
+
+/* Subtle dot grid with radial fade to edges */
+.grid-bg {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 2;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+  opacity: .4;
+}

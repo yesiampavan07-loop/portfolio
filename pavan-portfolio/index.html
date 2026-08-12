@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pavan Kalyan | Full Stack & AI Engineer</title>
+<meta name="description" content="Pavan Kalyan Sabbani — Full Stack Engineer & AI Builder. B.Tech CSE. Creator of CareerOS AI."/>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+
+<!-- ────────── STYLES (order matters) ────────── -->
+<link rel="stylesheet" href="css/variables.css"/>
+<link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/preloader.css"/>
+<link rel="stylesheet" href="css/cursor.css"/>
+<link rel="stylesheet" href="css/nav.css"/>
+<link rel="stylesheet" href="css/background.css"/>
+<link rel="stylesheet" href="css/aurora.css"/>
+<link rel="stylesheet" href="css/animations.css"/>
+<link rel="stylesheet" href="css/sections.css"/>
+</head>
+
+<body class="loading">
+
+<!-- ═══════════ PRELOADER ═══════════ -->
+<div id="preloader">
+  <div class="pre-person" id="pre-person">
+    <span class="fn">Pavan</span> <span class="ln">Kalyan</span>
+  </div>
+  <div class="pre-big" id="pre-big">
+    <span class="pre-big-inner" id="pre-big-inner">portfolio</span>
+    <span class="pre-big-hi" id="pre-big-hi">portfolio</span>
+  </div>
+  <div class="pre-bottom" id="pre-bottom">
+    <div class="pre-role">Full Stack &amp; AI Engineer</div>
+    <div class="pre-track"><div class="pre-fill" id="pre-fill"></div></div>
+    <div class="pre-num" id="pre-num">0%</div>
+  </div>
+</div>
+
+<!-- Venetian panels (built by JS) -->
+<div id="panels-container"></div>
+
+<!-- Page wipe overlay -->
+<div id="wipe"></div>
+
+<!-- Scroll progress -->
+<div id="scroll-prog"><div id="scroll-prog-fill"></div></div>
+
+<!-- Custom cursor -->
+<div id="cursor"><div class="cur-ball"></div></div>
+<div id="cursor-follower"><div class="cur-ring"></div></div>
+<div id="cur-label">VIEW</div>
+
+<!-- Background -->
+<canvas id="bg-canvas"></canvas>
+<div class="grid-bg"></div>
+
+<!-- Mobile menu -->
+<div id="mmenu" role="dialog" aria-modal="true">
+  <a href="#home" class="mm-link"><span>Home</span></a>
+  <a href="#about" class="mm-link"><span>About <span class="mm-accent">→</span></span></a>
+  <a href="#experience" class="mm-link"><span>Experience</span></a>
+  <a href="#projects" class="mm-link"><span>Work <span class="mm-accent">↗</span></span></a>
+  <a href="#certifications" class="mm-link"><span>Certs</span></a>
+  <a href="#contact" class="mm-link"><span>Contact <span class="mm-accent">✉</span></span></a>
+</div>
+
+<!-- Navbar -->
+<nav id="nav" role="navigation">
+  <a href="#home" class="n-logo">PK<span class="n-logo-dot">.</span></a>
+  <ul class="n-pills" role="list">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Exp</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#certifications">Certs</a></li>
+  </ul>
+  <div class="n-right">
+    <a href="#contact" class="n-hire">Hire me ↗</a>
+    <button class="n-burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════ SECTIONS ═══════════
+     Each section lives in sections/*.html for reference.
+     They are inlined here so the site works by simply
+     opening index.html (no server needed).
+─────────────────────────────────── -->
+
+<!-- HERO -->
+<section id="home">
+  <!-- WebGL aurora backdrop (js/aurora.js renders into this) -->
+  <div id="aurora-container" aria-hidden="true"></div>
+
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="mq"><span>FULL STACK</span><span>AI BUILDER</span><span>REACT</span><span>NODE.JS</span><span>FULL STACK</span><span>AI BUILDER</span><span>REACT</span><span>NODE.JS</span></div>
+    <div class="mq"><span>LLaMA</span><span>PYTHON</span><span>CAREEROS</span><span>ENGINEER</span><span>LLaMA</span><span>PYTHON</span><span>CAREEROS</span><span>ENGINEER</span></div>
+    <div class="mq"><span>FULL STACK</span><span>AI BUILDER</span><span>REACT</span><span>NODE.JS</span><span>FULL STACK</span><span>AI BUILDER</span><span>REACT</span><span>NODE.JS</span></div>
+  </div>
+  <div class="hero-inner">
+    <div class="h-status"><span class="h-status-dot"></span>Available for Opportunities</div>
+    <h1 class="hero-name" id="heroName" aria-label="Pavan Kalyan Sabbani"></h1>
+    <div class="hero-row">
+      <p class="hero-desc">Full Stack Engineer &amp; AI Builder. I ship production-grade systems powered by real intelligence — not just demos. CareerOS AI is live.</p>
+      <div class="hero-cta-group">
+        <a href="#projects" class="btn-main">View My Work ↓</a>
+        <a href="#contact" class="btn-ghost">Let's Connect →</a>
+      </div>
+    </div>
+    <div class="hero-chips">
+      <span class="chip">React · Node.js</span>
+      <span class="chip">LLaMA · Python</span>
+      <span class="chip">JWT · REST APIs</span>
+      <span class="chip">Prompt Engineering</span>
+      <span class="chip">CI/CD · Render</span>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="max-w">
+    <div class="about-grid">
+      <div>
+        <div class="eyebrow rv">// who I am</div>
+        <h2 class="stitle rv"><span class="sw"><span class="si">Who</span></span> <span class="sw"><span class="si">I</span></span> <span class="sw"><span class="si">Am</span></span></h2>
+        <div class="about-big rv rv-x" style="transition-delay:.08s">
+          I'm <strong>Pavan Kalyan</strong> — a B.Tech CSE student who builds <strong>real AI systems</strong>, not just demos.
+        </div>
+        <p class="about-p rv" style="transition-delay:.16s">I engineered CareerOS AI — a live, production-grade career intelligence platform — end-to-end. From dark glassmorphic UI to JWT-secured Node.js backend, AI prompt engineering for 5 intelligent modules, server-side PDF parsing, and GitHub → Render CI/CD. 20+ production bugs debugged before real users saw them.</p>
+        <p class="about-p rv" style="transition-delay:.24s">I integrate LLMs, REST APIs, and modern frontend frameworks to build systems that work at scale. Currently a Campus Partner at TooClarity, always hunting the next hard problem.</p>
+        <div class="alinks rv" style="transition-delay:.32s">
+          <a href="https://github.com/yesiampavan07-loop" class="alink" target="_blank">GitHub ↗</a>
+          <a href="https://careeros-ai-amcb.onrender.com" class="alink" target="_blank">CareerOS AI ↗</a>
+          <a href="mailto:pavankalyansabbani@gmail.com" class="alink">Email ↗</a>
+        </div>
+        <div class="edu-block rv" style="transition-delay:.4s">
+          <div class="eyebrow" style="margin-bottom:1.2rem">// education</div>
+          <div class="edu-row">
+            <div class="edu-yr">2023 → 2027</div>
+            <div>
+              <div class="edu-deg">B.Tech — Computer Science &amp; Engineering</div>
+              <div class="edu-inst">Christu Jyothi Institute of Technology &amp; Science</div>
+              <div class="edu-gpa">CGPA: 8.0 / 10.0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="skills-col">
+        <div class="eyebrow rv">// tech stack</div>
+        <div class="sk-group rv" style="transition-delay:.06s">
+          <div class="sk-group-label">Languages</div>
+          <div class="sk-pills"><span class="sk-pill">Python</span><span class="sk-pill">JavaScript</span><span class="sk-pill">Java</span><span class="sk-pill">C</span><span class="sk-pill">C++</span></div>
+        </div>
+        <div class="sk-group rv" style="transition-delay:.12s">
+          <div class="sk-group-label">Frontend</div>
+          <div class="sk-pills"><span class="sk-pill">React.js</span><span class="sk-pill">HTML5</span><span class="sk-pill">CSS3</span><span class="sk-pill">ES6+</span></div>
+        </div>
+        <div class="sk-group rv" style="transition-delay:.18s">
+          <div class="sk-group-label">Backend</div>
+          <div class="sk-pills"><span class="sk-pill">Node.js</span><span class="sk-pill">Express.js</span><span class="sk-pill">Spring Boot</span><span class="sk-pill">REST APIs</span><span class="sk-pill">JWT Auth</span></div>
+        </div>
+        <div class="sk-group rv" style="transition-delay:.24s">
+          <div class="sk-group-label">AI / ML</div>
+          <div class="sk-pills"><span class="sk-pill">LLaMA</span><span class="sk-pill">Prompt Engineering</span><span class="sk-pill">Scikit-learn</span><span class="sk-pill">Pandas</span><span class="sk-pill">NumPy</span></div>
+        </div>
+        <div class="sk-group rv" style="transition-delay:.3s">
+          <div class="sk-group-label">Databases &amp; Tools</div>
+          <div class="sk-pills"><span class="sk-pill">MySQL</span><span class="sk-pill">MongoDB</span><span class="sk-pill">Git</span><span class="sk-pill">GitHub</span><span class="sk-pill">Render</span><span class="sk-pill">Vercel</span><span class="sk-pill">Postman</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="max-w">
+    <div class="eyebrow rv">// my journey</div>
+    <h2 class="stitle rv"><span class="sw"><span class="si">Experience</span></span></h2>
+    <div class="exp-list">
+      <div class="exp-item tcard">
+        <div class="tshine"></div>
+        <div class="exp-left">
+          <div class="exp-date">Jan 2026 – Present</div>
+          <div class="exp-co">TooClarity</div>
+          <div class="exp-type">Startup · Campus Role</div>
+        </div>
+        <div>
+          <div class="exp-role"><div class="exp-role-inner">Campus Partner</div></div>
+          <p class="exp-desc">Selected to represent TooClarity at CJITS — bridging students with learning and career opportunities. Building leadership and campus engagement experience in a startup environment with performance-based recognition.</p>
+          <div class="exp-tags"><span class="exp-tag">Leadership</span><span class="exp-tag">Startup</span><span class="exp-tag">Campus Outreach</span><span class="exp-tag">Community Building</span></div>
+        </div>
+      </div>
+      <div class="exp-item tcard">
+        <div class="tshine"></div>
+        <div class="exp-left">
+          <div class="exp-date">Jan 2026</div>
+          <div class="exp-co">SkillCraft Technology</div>
+          <div class="exp-type">Internship · Web Dev</div>
+        </div>
+        <div>
+          <div class="exp-role"><div class="exp-role-inner">Web Development Intern</div></div>
+          <p class="exp-desc">Built real-world web applications with HTML5, CSS3, JavaScript, and React. Received Letter of Recommendation for outstanding performance and independent delivery of complex tasks.</p>
+          <div class="exp-tags"><span class="exp-tag">HTML5</span><span class="exp-tag">CSS3</span><span class="exp-tag">JavaScript</span><span class="exp-tag">React</span><span class="exp-tag">LOR Received</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="max-w">
+    <div class="proj-hdr">
+      <div>
+        <div class="eyebrow rv">// selected work</div>
+        <h2 class="stitle rv" style="margin-bottom:0"><span class="sw"><span class="si">Projects</span></span></h2>
+      </div>
+      <div class="proj-count rv">(03)</div>
+    </div>
+    <div class="proj-list">
+      <div class="proj-item tcard" style="transition-delay:.04s">
+        <div class="tshine"></div>
+        <div>
+          <div class="proj-n">01</div>
+          <div class="proj-cat">AI / Full Stack · Featured</div>
+          <div class="proj-name">CareerOS AI</div>
+          <div class="proj-desc">Production-ready AI career intelligence platform for B.Tech students. 5 core modules: Resume Analyzer (ATS 0–100), JD Matcher + Cover Letter Generator, Mock Interview Coach, Skill Gap Analyzer, Career Roadmap. JWT-secured Node.js backend, server-side PDF parsing, structured prompt engineering, GitHub → Render CI/CD. 20+ production bugs found and fixed. Built from zero — no templates.</div>
+          <div class="proj-tech"><span>React</span><span>Node.js</span><span>LLaMA</span><span>JWT Auth</span><span>PDF Parsing</span><span>Render CI/CD</span><span>Prompt Eng.</span></div>
+          <div class="proj-actions">
+            <a href="https://careeros-ai-amcb.onrender.com" target="_blank" class="pa hi">Live Demo ↗</a>
+            <a href="https://github.com/yesiampavan07-loop/CareerOS-AI" target="_blank" class="pa lo">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="proj-side"><div class="proj-yr">2025</div><div class="proj-arr">↗</div></div>
+      </div>
+      <div class="proj-item tcard" style="transition-delay:.1s">
+        <div class="tshine"></div>
+        <div>
+          <div class="proj-n">02</div>
+          <div class="proj-cat">Web Development</div>
+          <div class="proj-name">Responsive Web Applications</div>
+          <div class="proj-desc">Multiple production-quality web apps built during the SkillCraft internship — applying modern HTML5, CSS3, JavaScript, and React. Sharpened deployment workflows and frontend architecture fundamentals on real-world assigned tasks.</div>
+          <div class="proj-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Deployment</span></div>
+          <div class="proj-actions"><a href="https://github.com/yesiampavan07-loop" target="_blank" class="pa hi">GitHub ↗</a></div>
+        </div>
+        <div class="proj-side"><div class="proj-yr">2026</div><div class="proj-arr">↗</div></div>
+      </div>
+      <div class="proj-item tcard" style="transition-delay:.18s">
+        <div class="tshine"></div>
+        <div>
+          <div class="proj-n">03</div>
+          <div class="proj-cat">AI / Data Analytics</div>
+          <div class="proj-name">ML &amp; Data Analytics Projects</div>
+          <div class="proj-desc">Hands-on ML and data analytics projects using Scikit-learn, Pandas, and NumPy — covering predictive modeling, data visualization, and pattern recognition, applied to real engineering problems.</div>
+          <div class="proj-tech"><span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>NumPy</span><span>Data Viz</span></div>
+          <div class="proj-actions"><a href="https://github.com/yesiampavan07-loop" target="_blank" class="pa hi">GitHub ↗</a></div>
+        </div>
+        <div class="proj-side"><div class="proj-yr">2025</div><div class="proj-arr">↗</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="max-w">
+    <div class="eyebrow rv">// verified skills</div>
+    <h2 class="stitle rv"><span class="sw"><span class="si">Certifications</span></span></h2>
+    <div class="certs-grid">
+      <div class="cert-card"><div class="cert-org">Google Cloud · Simplilearn</div><div class="cert-name">Introduction to Generative AI</div><div class="cert-date">Sep 2025</div></div>
+      <div class="cert-card" style="transition-delay:.07s"><div class="cert-org">Cisco · OpenEDG Python Institute</div><div class="cert-name">Python Essentials 1</div><div class="cert-date">Aug 2025</div></div>
+      <div class="cert-card" style="transition-delay:.14s"><div class="cert-org">IBM · Cognitive Class</div><div class="cert-name">Python 101 for Data Science</div><div class="cert-date">May 2025</div></div>
+      <div class="cert-card" style="transition-delay:.21s"><div class="cert-org">Simplilearn SkillUp</div><div class="cert-name">Introduction to Data Analytics</div><div class="cert-date">Jan 2026</div></div>
+      <div class="cert-card" style="transition-delay:.28s"><div class="cert-org">SkillCraft Technology</div><div class="cert-name">Web Development Internship + LOR</div><div class="cert-date">Jan 2026</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-ghost" aria-hidden="true">LET'S TALK</div>
+  <div class="max-w">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow rv">// get in touch</div>
+        <h2 class="stitle rv" style="margin-bottom:1.5rem"><span class="sw"><span class="si">Let's</span></span> <span class="sw"><span class="si">build</span></span><br><span class="sw"><span class="si"><em>something</em></span></span><br><span class="sw"><span class="si">together.</span></span></h2>
+        <a href="mailto:pavankalyansabbani@gmail.com" class="big-email rv" id="bigEmail">pavankalyansabbani@gmail.com</a>
+        <div class="c-items">
+          <a href="https://github.com/yesiampavan07-loop" class="c-item rv" target="_blank" style="transition-delay:.06s">
+            <span class="c-ico">GH</span>
+            <div><div class="c-lab">GitHub</div><div class="c-val">yesiampavan07-loop</div></div>
+          </a>
+          <a href="https://linkedin.com" class="c-item rv" target="_blank" style="transition-delay:.12s">
+            <span class="c-ico">LI</span>
+            <div><div class="c-lab">LinkedIn</div><div class="c-val">Connect with me</div></div>
+          </a>
+          <div class="c-item rv" style="transition-delay:.18s">
+            <span class="c-ico">↠</span>
+            <div><div class="c-lab">Location</div><div class="c-val">Telangana, India</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cf rv" style="transition-delay:.12s">
+        <div class="cf-f"><label>Your name</label><input type="text" placeholder="Alex Johnson"/></div>
+        <div class="cf-f"><label>Email</label><input type="email" placeholder="alex@company.com"/></div>
+        <div class="cf-f"><label>Subject</label><input type="text" placeholder="Internship / Collaboration"/></div>
+        <div class="cf-f"><label>Message</label><textarea placeholder="Hey Pavan, let's build something together..."></textarea></div>
+        <button class="cf-btn">Send Message ↗</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">PK<span>.</span></div>
+  <div class="foot-copy">© 2026 Pavan Kalyan Sabbani. All rights reserved.</div>
+  <div class="foot-links">
+    <a href="https://github.com/yesiampavan07-loop" target="_blank">GitHub</a>
+    <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+    <a href="mailto:pavankalyansabbani@gmail.com">Email</a>
+  </div>
+</footer>
+
+<!-- ────────── SCRIPTS (order matters) ────────── -->
+<script src="js/preloader.js"></script>
+<script src="js/cursor.js"></script>
+<script src="js/background.js"></script>
+<script src="js/aurora.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

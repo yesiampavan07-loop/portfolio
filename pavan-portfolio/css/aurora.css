@@ -1,0 +1,17 @@
+/* ============================================================
+   AURORA.CSS
+   Positioning for the WebGL aurora backdrop in the hero.
+   The animation itself is driven by js/aurora.js
+   ============================================================ */
+
+#aurora-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;              /* sits behind hero text (z-index:3) */
+  pointer-events: none;
+  overflow: hidden;
+  /* Fade the aurora out toward the bottom so it blends into the page */
+  mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 90%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 90%);
+  opacity: .85;
+}

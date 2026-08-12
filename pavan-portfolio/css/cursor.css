@@ -1,0 +1,54 @@
+/* ============================================================
+   CURSOR.CSS
+   Custom two-layer cursor with 5 interaction states.
+   ============================================================ */
+
+/* ── Main dot (mix-blend-mode: difference inverts colours) ── */
+#cursor {
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9200;
+  mix-blend-mode: difference; will-change: transform;
+}
+.cur-ball {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--white);
+  transform: translate(-50%, -50%);
+  transition: width .3s var(--ease), height .3s var(--ease),
+              border-radius .3s var(--ease);
+}
+
+/* ── Lagging ring follower ── */
+#cursor-follower {
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9199; will-change: transform;
+}
+.cur-ring {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(212,255,30,.5);
+  transform: translate(-50%, -50%);
+  transition: width .5s var(--ease), height .5s var(--ease),
+              border-radius .5s var(--ease), border-color .3s, opacity .3s;
+}
+
+/* ── Cursor label ("VIEW" etc.) ── */
+#cur-label {
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9201;
+  font-family: 'Space Mono', monospace; font-size: .6rem;
+  letter-spacing: .08em; color: var(--bg); font-weight: 700;
+  transform: translate(-50%, -50%);
+  opacity: 0; transition: opacity .2s;
+  mix-blend-mode: difference;
+}
+
+/* ── State: hovering interactive element ── */
+body.cur-hover #cursor   .cur-ball { width: 56px; height: 56px; border-radius: 6px; }
+body.cur-hover #cursor-follower .cur-ring { opacity: 0; }
+
+/* ── State: over text input ── */
+body.cur-text #cursor .cur-ball { width: 2px; height: 28px; border-radius: 1px; }
+
+/* ── State: over link / arrow ── */
+body.cur-link #cursor .cur-ball { width: 44px; height: 44px; border-radius: 50%; }
+body.cur-link #cursor-follower .cur-ring { width: 64px; height: 64px; border-color: rgba(212,255,30,.8); }
+body.cur-link #cur-label { opacity: 1; }
